@@ -1,62 +1,44 @@
 # Arkanoid in JavaScript
 
-Este proyecto es una implementación simple del clásico juego Arkanoid utilizando JavaScript, HTML5 Canvas y CSS. Perfecto para quienes desean aprender cómo construir mecánicas básicas de juegos en la web.
+**A brick breaker on an HTML5 canvas, in one file of plain JavaScript.** Written to learn the basics of a
+game loop: drawing every frame, moving things, and resolving collisions.
 
-## Características
+> A learning project.
 
-- **Gráficos renderizados con Canvas**: Utiliza el elemento `<canvas>` para dibujar la pelota, la paleta y los bloques.
-- **Movimiento suave de la pelota y la paleta**: Control de la paleta mediante las teclas izquierda y derecha del teclado.
-- **Colisiones**:
-  - Rebote de la pelota en los bordes del canvas y en la paleta.
-  - Reinicio del juego si la pelota cae por debajo de la paleta.
-- **Estructura modular**: Código organizado en funciones separadas para dibujo, control de eventos, movimiento y colisiones.
-- **Interfaz minimalista**: Fondo oscuro y gráficos sencillos para mayor enfoque en la jugabilidad.
+## How it plays
 
-## Estructura del proyecto
+Move the paddle with `←` and `→`. The ball breaks one brick per hit; break all 78 (6 rows of 13) to win.
+If it falls past the paddle, the game ends, and either way the page reloads two seconds later.
+
+## How it works
+
+- **One loop.** `requestAnimationFrame` clears the canvas, draws ball, paddle, bricks and score, then
+  resolves collisions and moves.
+- **Brick collisions look one frame ahead.** For each brick, the point closest to the ball's next position
+  is compared with the radius. If the ball was already level with the brick, the hit is from the side and
+  it bounces horizontally; otherwise vertically. Only one brick breaks per frame, so a ball never bounces
+  twice in the same step.
+- **The paddle aims.** The bounce angle depends on where the ball lands: from the centre (straight up) to
+  either end (60°), and the speed stays the same, about 2.12 px per frame.
+
+## Run it
+
+No build and no dependencies: open `index.html` in a browser.
+
+## Project layout
 
 ```
-Arkanoid-in-JavaScript/
-├── index.html
-├── src/
-│   ├── app.js
-│   └── style.css
-└── README.md
+index.html      The canvas
+src/app.js      The game: loop, drawing, collisions, input
+src/style.css   Page and canvas styles
 ```
-
-### Archivos principales
-
-- `index.html`: Contiene el canvas y enlaza los archivos de estilo y script.
-- `src/app.js`: Lógica principal del juego (dibujo, movimiento, eventos y colisiones).
-- `src/style.css`: Estilos para el fondo y el canvas.
-
-## Cómo jugar
-
-1. **Abre el archivo `index.html` en tu navegador web.**
-2. **Controla la paleta usando las teclas de flecha izquierda y derecha (`←`, `→`).**
-3. **Evita que la pelota caiga. Si lo hace, el juego se reinicia automáticamente.**
-
-## Instalación y ejecución
-
-No se requiere instalación especial. Solo necesitas un navegador moderno.
-
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/YmidOrtega/Arkanoid-in-JavaScript.git
-   ```
-2. Abre el archivo `index.html` en tu navegador.
-
-## Personalización y mejoras sugeridas
-
-- Agregar bloques/bricks con puntajes y diferentes colores.
-- Implementar niveles y vidas.
-- Añadir efectos de sonido y música.
-- Mejorar el sistema de colisiones y la física de movimiento.
-- Hacer que el juego sea responsive y se adapte a diferentes tamaños de pantalla.
-
-## Licencia
-
-Este proyecto está bajo la licencia MIT.
 
 ---
 
-¡Contribuciones y sugerencias son bienvenidas!
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
+  <img src="docs/img/plate-light.svg" alt="Plate: Arkanoid in JavaScript, handbuilt by Ymid Ortega, HTML5 canvas, plain JavaScript, no dependencies, 2024. Serial: 78 bricks, bounce angle equals hit point times 60 degrees, speed 2.12 pixels per frame" width="880" />
+</picture>
+
+<sub>The serial is the game's physics as `src/app.js` sets it: the brick grid, the paddle's bounce law and
+the ball's speed, `hypot(1.5, 1.5)`. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>

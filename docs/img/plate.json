@@ -1,0 +1,8 @@
+{
+  "kind": "tag",
+  "out": "plate",
+  "name": "Arkanoid in JavaScript",
+  "spec": "HTML5 CANVAS  ·  PLAIN JAVASCRIPT  ·  NO DEPENDENCIES  ·  2024",
+  "serial_label": "SERIAL  ·",
+  "serial": "6 × 13 = 78 BRICKS  ·  BOUNCE = HIT POINT × 60°  ·  |v| = 2.12 px/frame"
+}
