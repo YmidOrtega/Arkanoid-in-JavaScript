@@ -36,9 +36,10 @@ src/style.css   Page and canvas styles
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
-  <img src="docs/img/plate-light.svg" alt="Plate: Arkanoid in JavaScript, handbuilt by Ymid Ortega, HTML5 canvas, plain JavaScript, no dependencies, 2024. Serial: 78 bricks, bounce angle equals hit point times 60 degrees, speed 2.12 pixels per frame" width="880" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/seal-dark.svg" />
+  <img src="docs/img/seal-light.svg" alt="Seal: Arkanoid in JavaScript, handbuilt by Ymid, HTML5 canvas, plain JavaScript, no dependencies, 2024. Serial: 78 bricks, bounce angle equals hit point times 60 degrees, speed 2.12 pixels per frame" width="880" />
 </picture>
 
 <sub>The serial is the game's physics as `src/app.js` sets it: the brick grid, the paddle's bounce law and
-the ball's speed, `hypot(1.5, 1.5)`. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
+the ball's speed, `hypot(1.5, 1.5)`.
+Each tick of the ring is a brick, with a long one opening each column. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
